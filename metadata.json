@@ -1,0 +1,6 @@
+{
+  "name": "My Basket",
+  "description": "Smart mobile-first fruits and vegetables shopping checklist with English and Thanglish search, automatic completion, and shopping history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

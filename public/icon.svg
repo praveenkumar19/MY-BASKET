@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#171717"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#303030" stroke-width="6"/>
+  <!-- Basket handles -->
+  <path d="M174 226L222 140C226 132 237 132 241 140L248 154" fill="none" stroke="#A66BFF" stroke-width="24" stroke-linecap="round"/>
+  <path d="M338 226L290 140C286 132 275 132 271 140L264 154" fill="none" stroke="#A66BFF" stroke-width="24" stroke-linecap="round"/>
+  <!-- Top rim -->
+  <rect x="96" y="218" width="320" height="44" rx="22" fill="#FFF21A"/>
+  <!-- Basket body -->
+  <path d="M124 274H388L358 378C354 393 340 404 324 404H188C172 404 158 393 154 378L124 274Z" fill="#FFF21A"/>
+  <!-- Slats cutout -->
+  <rect x="192" y="302" width="24" height="72" rx="12" fill="#171717"/>
+  <rect x="244" y="302" width="24" height="72" rx="12" fill="#171717"/>
+  <rect x="296" y="302" width="24" height="72" rx="12" fill="#171717"/>
+  <!-- Small lavender check spark accent on rim -->
+  <circle cx="256" cy="144" r="16" fill="#FFF21A"/>
+</svg>
