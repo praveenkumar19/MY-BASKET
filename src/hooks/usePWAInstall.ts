@@ -11,13 +11,39 @@ export function usePWAInstall() {
   const [isIOS, setIsIOS] = useState(false);
 
   useEffect(() => {
-    const isStandalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-    setIsInstalled(isStandalone);
+    const checkStandalone = () => {
+      try {
+        return (
+          (typeof window.matchMedia === 'function' &&
+            window.matchMedia('(display-mode: standalone)').matches) ||
+          (window.navigator as unknown as { standalone?: boolean }).standalone === true
+        );
+      } catch {
+        return false;
+      }
+    };
 
-    const ua = window.navigator.userAgent.toLowerCase();
+    setIsInstalled(checkStandalone());
+
+    const ua = (window.navigator.userAgent || '').toLowerCase();
     setIsIOS(/iphone|ipad|ipod/.test(ua));
+
+    let mql: MediaQueryList | null = null;
+    const handleDisplayModeChange = () => {
+      setIsInstalled(checkStandalone());
+    };
+    try {
+      if (typeof window.matchMedia === 'function') {
+        mql = window.matchMedia('(display-mode: standalone)');
+        if (typeof mql.addEventListener === 'function') {
+          mql.addEventListener('change', handleDisplayModeChange);
+        } else if (typeof mql.addListener === 'function') {
+          mql.addListener(handleDisplayModeChange);
+        }
+      }
+    } catch {
+      mql = null;
+    }
 
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
@@ -34,6 +60,13 @@ export function usePWAInstall() {
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
+      if (mql) {
+        if (typeof mql.removeEventListener === 'function') {
+          mql.removeEventListener('change', handleDisplayModeChange);
+        } else if (typeof mql.removeListener === 'function') {
+          mql.removeListener(handleDisplayModeChange);
+        }
+      }
     };
   }, []);
 

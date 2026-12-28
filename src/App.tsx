@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { registerSW } from 'virtual:pwa-register';
 import { Check, Info } from 'lucide-react';
 import { BottomNavigation } from './components/BottomNavigation';
 import { CompletionOverlay } from './components/CompletionOverlay';
@@ -57,10 +56,15 @@ type ListModalState =
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('home');
-  const [lists, setLists] = useState<ShoppingList[]>(() => loadShoppingLists());
-  const [currentListId, setCurrentListId] = useState<string>(() =>
-    loadCurrentListId(loadShoppingLists())
-  );
+  const [initialState] = useState(() => {
+    const loadedLists = loadShoppingLists();
+    return {
+      lists: loadedLists,
+      currentListId: loadCurrentListId(loadedLists),
+    };
+  });
+  const [lists, setLists] = useState<ShoppingList[]>(initialState.lists);
+  const [currentListId, setCurrentListId] = useState<string>(initialState.currentListId);
   const [history, setHistory] = useState<HistorySession[]>(() => loadHistory());
   const [customProducts, setCustomProducts] = useState<Product[]>(() => loadCustomProducts());
   const [productImages, setProductImages] = useState<Record<string, string>>(() =>
@@ -103,15 +107,6 @@ export default function App() {
     },
     [productImages]
   );
-
-  // Sync service worker
-  useEffect(() => {
-    try {
-      registerSW({ immediate: true });
-    } catch {
-      // ignore if unavailable
-    }
-  }, []);
 
   const showToast = useCallback((message: string, tone: 'lemon' | 'lavender' = 'lemon') => {
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
