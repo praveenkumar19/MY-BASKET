@@ -1,36 +1,141 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>My Basket — Smart Produce Shopping Checklist</title>
+
+    <!-- Mobile Responsiveness -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <!-- Primary SEO -->
+    <title>My Basket — Smart Grocery Shopping Checklist</title>
+
     <meta
       name="description"
-      content="Smart mobile-first fruits and vegetables shopping checklist with English and Thanglish search, automatic completion, and shopping history."
+      content="My Basket is a smart mobile-first grocery shopping checklist with English and Thanglish search, personalized shopping lists, real product images, and shopping history."
     />
-    <meta property="og:title" content="My Basket — Smart Produce Shopping Checklist" />
+
+    <meta name="author" content="Praveen Kumar A" />
+    <meta name="robots" content="index, follow" />
+
+    <link
+      rel="canonical"
+      href="https://my-basket-seven.vercel.app/"
+    />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="My Basket — Smart Grocery Shopping Checklist"
+    />
+
     <meta
       property="og:description"
-      content="Search fruits and vegetables in English or Thanglish, track your market basket, and save every completed trip automatically."
+      content="Create personalized grocery shopping lists, search products in English or Thanglish, and track your shopping easily."
     />
+
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:site_name" content="My Basket" />
+
+    <meta
+      property="og:url"
+      content="https://my-basket-seven.vercel.app/"
+    />
+
+    <meta
+      property="og:image"
+      content="https://my-basket-seven.vercel.app/pwa-512x512.png"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+
+    <meta
+      name="twitter:title"
+      content="My Basket — Smart Grocery Shopping Checklist"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Your smart grocery shopping companion."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://my-basket-seven.vercel.app/pwa-512x512.png"
+    />
+
+    <!-- PWA Configuration -->
     <meta name="theme-color" content="#171717" />
+    <meta name="application-name" content="My Basket" />
     <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- iOS PWA Support -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="My Basket" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <meta
+      name="apple-mobile-web-app-title"
+      content="My Basket"
+    />
+
+    <!-- App Icons -->
+    <link
+      rel="apple-touch-icon"
+      href="/apple-touch-icon.png"
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/icon.svg"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Initial Background -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background-color: #171717;
+      }
+    </style>
   </head>
-  <body class="bg-[#171717] text-white antialiased selection:bg-[#FFF21A] selection:text-[#171717]">
+
+  <body
+    class="bg-[#171717] text-white antialiased selection:bg-[#FFF21A] selection:text-[#171717]"
+  >
+    <noscript>
+      My Basket requires JavaScript to work.
+      Please enable JavaScript in your browser.
+    </noscript>
+
     <div id="root"></div>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
