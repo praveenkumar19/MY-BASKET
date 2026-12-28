@@ -15,8 +15,9 @@ export default defineConfig(() => {
       tailwindcss(),
 
       VitePWA({
+        strategies: 'generateSW',
         registerType: 'autoUpdate',
-        injectRegister: 'auto',
+        injectRegister: null,
 
         includeAssets: [
           'icon.svg',
@@ -30,9 +31,11 @@ export default defineConfig(() => {
           id: '/',
           name: 'My Basket',
           short_name: 'My Basket',
-          description:
-            'Smart mobile-first fruits and vegetables shopping checklist with English and Thanglish search.',
 
+          description:
+            'Smart mobile-first grocery shopping checklist with English and Thanglish search.',
+
+          lang: 'en',
           theme_color: '#171717',
           background_color: '#171717',
 
@@ -65,38 +68,42 @@ export default defineConfig(() => {
         },
 
         workbox: {
-          // Precache essential application files only
           globPatterns: [
-            '**/*.{js,css,html,ico,woff,woff2}',
+            '**/*.{js,css,html,ico,woff,woff2,webmanifest}',
           ],
 
-          // Remove outdated precaches
           cleanupOutdatedCaches: true,
 
-          // Activate updated service worker
           clientsClaim: true,
           skipWaiting: true,
 
-          // SPA navigation fallback
           navigateFallback: '/index.html',
+
+          // Prevent SPA fallback for actual files
+          navigateFallbackDenylist: [
+            /^\/api(?:\/|$)/,
+            /^\/assets(?:\/|$)/,
+            /^\/src\/assets(?:\/|$)/,
+            /\/[^/?]+\.[^/]+$/,
+          ],
 
           maximumFileSizeToCacheInBytes:
             5 * 1024 * 1024,
 
           runtimeCaching: [
-            // Cache Google Fonts stylesheets
+            // Google Fonts stylesheets
             {
               urlPattern:
                 /^https:\/\/fonts\.googleapis\.com\/.*/i,
 
-              handler: 'CacheFirst',
+              handler: 'StaleWhileRevalidate',
 
               options: {
                 cacheName: 'google-fonts-cache',
 
                 expiration: {
                   maxEntries: 10,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
 
                 cacheableResponse: {
@@ -105,7 +112,7 @@ export default defineConfig(() => {
               },
             },
 
-            // Cache Google Fonts files
+            // Google Fonts files
             {
               urlPattern:
                 /^https:\/\/fonts\.gstatic\.com\/.*/i,
@@ -116,7 +123,7 @@ export default defineConfig(() => {
                 cacheName: 'gstatic-fonts-cache',
 
                 expiration: {
-                  maxEntries: 10,
+                  maxEntries: 20,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
                 },
 
@@ -126,7 +133,7 @@ export default defineConfig(() => {
               },
             },
 
-            // Cache product images when requested
+            // Product images
             {
               urlPattern: ({ request, sameOrigin }) =>
                 sameOrigin &&
@@ -151,13 +158,12 @@ export default defineConfig(() => {
           ],
         },
 
-        // Enable PWA only in production builds
         devOptions: {
           enabled: false,
         },
       }),
 
-      // Preserve unbundled product image assets
+      // Preserve existing product image assets
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -195,7 +201,6 @@ export default defineConfig(() => {
       },
     ],
 
-    // Preserve React dependency optimization
     optimizeDeps: {
       include: [
         'react',
@@ -213,7 +218,6 @@ export default defineConfig(() => {
       },
     },
 
-    // Preserve AI Studio server configuration
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
 
